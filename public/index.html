@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit RGAA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="fonts.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M9 12l2 2 4-4" />
+            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <span
+          style="
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 13px;
+            color: var(--muted);
+          "
+          >outil audit</span
+        >
+      </div>
+      <h1>Audit <span>RGAA</span><br />automatique</h1>
+      <p class="subtitle">
+        // Analyse d'accessibilité + vérifications légales obligatoires
+      </p>
+    </header>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <input
+          type="url"
+          id="urlInput"
+          placeholder="exemple.fr ou https://exemple.fr"
+          autocomplete="off"
+        />
+        <button class="btn-audit" id="auditBtn" onclick="lancerAudit()">
+          Analyser →
+        </button>
+      </div>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p>Analyse en cours… (20 à 30 secondes)</p>
+    </div>
+
+    <div class="error-box" id="errorBox"></div>
+
+    <div id="results">
+      <div class="pdf-bar">
+        <button class="btn-pdf" onclick="exporterPDF()">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Télécharger le rapport PDF
+        </button>
+        <button
+          class="btn-pdf"
+          onclick="genererEmail()"
+          style="margin-left: 10px"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Générer l'email
+        </button>
+      </div>
+
+      <div class="score-card">
+        <div class="score-circle" id="scoreCircle">
+          <span id="scoreValue">—</span>
+        </div>
+        <div class="score-info">
+          <h2 id="scoreLabel">—</h2>
+          <div class="url-label" id="resultUrl">—</div>
+          <div class="date" id="resultDate">—</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Obligations légales RGAA</div>
+        <div class="checks-grid" id="checksGrid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Problèmes détectés</div>
+        <div class="summary-row" id="summaryRow"></div>
+        <div class="violations-list" id="violationsList"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
